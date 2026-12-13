@@ -1,0 +1,16 @@
+name: Agenda de formacion
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Recuperar repositorio
+        uses: actions/checkout@v4
+      - name: Comprobar archivos
+        run: bash scripts/comprobar.sh
